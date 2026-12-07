@@ -1,0 +1,24 @@
+# Experiment outputs, logs, and checkpoints
+outputs/
+*.pt
+*.pth
+*.ckpt
+
+# Datasets and generated partitions
+data/
+experiments/partitions/
+experiments/paired_template/shared_seed_*/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Local & editor files
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

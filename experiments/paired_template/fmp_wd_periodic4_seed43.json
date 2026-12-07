@@ -1,0 +1,98 @@
+{
+  "dataset": "cifar10",
+  "device": "cuda",
+  "num_clients": 100,
+  "sample_frac": 0.1,
+  "rounds": 1000,
+  "local_epochs": 5,
+  "batch_size": 50,
+  "lr": 0.1,
+  "lr_decay": 0.998,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "grad_clip": 10.0,
+  "num_workers": 2,
+  "num_classes": 10,
+  "optimizer": "sgd",
+  "device_types": [
+    {
+      "variant": "wd1",
+      "width_ratio": 0.25,
+      "stage_depths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "proportion": 0.25
+    },
+    {
+      "variant": "wd2",
+      "width_ratio": 0.5,
+      "stage_depths": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "proportion": 0.25
+    },
+    {
+      "variant": "wd3",
+      "width_ratio": 0.75,
+      "stage_depths": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "proportion": 0.25
+    },
+    {
+      "variant": "wd4",
+      "width_ratio": 1.0,
+      "stage_depths": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "proportion": 0.25
+    }
+  ],
+  "distill_aux_ce_weight": 1.0,
+  "distill_lambda": 0.5,
+  "distill_temp": 4.0,
+  "block_size_G": 16,
+  "arch": "resnet_fiarse",
+  "agg_mode": "sync",
+  "block_selector": "norm_topk",
+  "client_sampler": "random",
+  "importance_smoothing": "norm_clip",
+  "importance_smoothing_params": {
+    "clip_ratio": 0.5
+  },
+  "width_scaling_alpha": 1.0,
+  "lr_width_scaling_beta": 0.0,
+  "use_scaler": false,
+  "seed": 43,
+  "run_name": "fmp_wd_periodic4_seed43",
+  "layer_selector": "prefix",
+  "img_size": 32,
+  "partition_path": "experiments/partitions/cifar10_train_dirichlet_K100_a0.3_seed43.json",
+  "eval_schedule": "sparse_last20",
+  "norm_type": "bn",
+  "shared_init_path": "experiments/paired_template/shared_seed_43/init_backbone.pt",
+  "shared_client_variants_path": "experiments/paired_template/shared_seed_43/client_variants.json",
+  "shared_round_clients_path": "experiments/paired_template/shared_seed_43/round_clients.json",
+  "distill_direction": "both",
+  "distill_rampup_rounds": 300,
+  "distill_scheme_b": true,
+  "use_distill": true,
+  "distill_every_n_steps": 4,
+  "checkpoint_rounds": [
+    100,
+    500,
+    1000
+  ]
+}

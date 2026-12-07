@@ -1,0 +1,31 @@
+{
+    "dataset": "synthetic_math",
+    "arch": "decoder",
+    "num_classes": 97,
+    "vocab_size": 100,
+    "prime": 97,
+    "n_train_total": 50000,
+    "n_val": 5000,
+    "num_clients": 20,
+    "sample_frac": 0.2,
+    "rounds": 200,
+    "local_epochs": 5,
+    "batch_size": 64,
+    "lr": 5e-4,
+    "momentum": 0.9,
+    "weight_decay": 0.01,
+    "lr_decay": 0.998,
+    "grad_clip": 1.0,
+    "seed": 42,
+    "device": "cuda",
+    "num_workers": 0,
+    "optimizer": "adamw",
+    "agg_mode": "sync",
+    "block_selector": "prefix",
+    "device_types": [
+        {"variant": "tiny",   "proportion": 0.25},
+        {"variant": "small",  "proportion": 0.25},
+        {"variant": "base",   "proportion": 0.25},
+        {"variant": "large",  "proportion": 0.25}
+    ]
+}
